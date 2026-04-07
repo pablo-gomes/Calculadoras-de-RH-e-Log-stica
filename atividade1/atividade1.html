@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Calculadora de Aumento Salarial</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrapper">
+
+  <!-- header -->
+  <div class="header">
+    <span class="badge">RH · Gestão de Pessoas</span>
+    <h1>Calculadora de<br><span>Aumento Salarial</span></h1>
+    <p class="subtitle">Informe o salário atual para calcular o reajuste</p>
+  </div>
+
+  <!-- main card -->
+  <div class="card">
+    <div class="field">
+      <label>Salário Atual</label>
+      <div class="input-wrap">
+        <span class="prefix">R$</span>
+        <input type="text" id="salary" placeholder="0,00" autocomplete="off" inputmode="decimal"/>
+      </div>
+      <span class="error-msg" id="error">Por favor, insira um salário válido maior que zero.</span>
+    </div>
+
+    <button class="btn" onclick="calcular()">✦ Calcular Aumento</button>
+
+    <!-- result -->
+    <div class="result" id="result">
+      <div class="result-row">
+        <span class="result-label">Salário Atual</span>
+        <span class="result-value" id="r-original">—</span>
+      </div>
+      <div class="result-row">
+        <span class="result-label">Percentual de Aumento</span>
+        <span class="result-value" id="r-pct">—</span>
+      </div>
+      <div class="result-row">
+        <span class="result-label">Valor do Aumento</span>
+        <span class="result-value" id="r-inc">—</span>
+      </div>
+      <div class="result-row">
+        <span class="result-label">Novo Salário</span>
+        <span class="result-highlight" id="r-new">—</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- table -->
+  <div class="table-section">
+    <p class="table-title">Tabela de Reajuste</p>
+    <table>
+      <thead>
+        <tr>
+          <th>Faixa Salarial</th>
+          <th>Reajuste</th>
+        </tr>
+      </thead>
+      <tbody id="tableBody">
+        <tr data-tier="1">
+          <td>Até R$ 1.200,00</td>
+          <td><span class="pct-badge">16%</span></td>
+        </tr>
+        <tr data-tier="2">
+          <td>R$ 1.200,01 – R$ 2.100,00</td>
+          <td><span class="pct-badge">13%</span></td>
+        </tr>
+        <tr data-tier="3">
+          <td>R$ 2.100,01 – R$ 3.000,00</td>
+          <td><span class="pct-badge">10%</span></td>
+        </tr>
+        <tr data-tier="4">
+          <td>Acima de R$ 3.000,00</td>
+          <td><span class="pct-badge">5%</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+</div>
+
+
+</body>
+</html>

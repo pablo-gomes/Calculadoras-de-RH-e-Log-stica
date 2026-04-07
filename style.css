@@ -1,0 +1,85 @@
+*{
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+:root{
+    --bg: #0d0f14;
+    --surface: #13161e;
+    --card: #181c27;
+    --border: #252a38;
+    --gold: #c9a84c;
+    --gold-lt: #e8c96e;
+    --text: #eef0f6;
+
+}
+body{
+    min-height: 100vh;
+    background: var(--bg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'DM Sans', sans-serif;
+    color: var(--text);
+    padding: 2rem 1rem;
+    overflow-x: hidden;
+    font-family: 'Playfair Display', serif;
+}
+body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("../img/dxh1.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    pointer-events: none;
+    z-index: 0;
+    opacity: .4;
+}
+main{
+    width: 90%;
+    height: 450px;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-around;
+}
+main > div{
+    width: 25%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
+    background: var(--card);
+    border-radius: 20px;
+    border: solid 1px var(--border);
+    box-shadow: 0 8px 48px rgba(0, 0, 0, .45), 0 0 0 1px rgba(255, 255, 255, .03) inset;
+    font-size: 18px;
+    z-index: 2;
+}
+button{
+    width: 85%;
+    padding: 1rem;
+    background: linear-gradient(135deg, var(--gold) 0%, #a07830 100%);
+    color: #0d0f14;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: .04em;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: opacity .2s, transform .15s, box-shadow .2s;
+    box-shadow: 0 4px 20px rgba(201, 168, 76, .3);
+    text-decoration: none;
+}
+h1 span{
+    color: var(--gold);
+}
+img{
+    width: 60%;
+    height: 40%;
+}

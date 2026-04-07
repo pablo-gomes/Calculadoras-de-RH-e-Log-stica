@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Calculadora de Transporte Fretado</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrapper">
+
+  <!-- header -->
+  <div class="header">
+    <span class="badge">RH · Logística</span>
+    <h1>Calculadora de<br><span>Transporte Fretado</span></h1>
+    <p class="subtitle">Estime o custo mensal do transporte de funcionários</p>
+  </div>
+
+  <!-- card -->
+  <div class="card">
+
+    <!-- funcionários -->
+    <div class="section-label">
+      <span class="section-dot" style="background:var(--gold)"></span>Dados do Transporte
+    </div>
+
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem;">
+
+      <div class="field">
+        <label>Nº de Funcionários</label>
+        <div class="input-wrap">
+          <input type="number" id="pessoas" placeholder="0" min="1" step="1"
+                 oninput="atualizarFaixa()"/>
+          <span class="suffix">pess.</span>
+        </div>
+        <p class="tier-hint" id="tier-hint">—</p>
+      </div>
+
+      <div class="field input-orange">
+        <label>Dias Úteis no Mês</label>
+        <div class="input-wrap">
+          <input type="number" id="dias" placeholder="0" min="1" max="31" step="1"/>
+          <span class="suffix">dias</span>
+        </div>
+      </div>
+
+    </div>
+
+    <span class="error-msg" id="error">Informe uma quantidade de funcionários e de dias maior que zero.</span>
+
+    <button class="btn" onclick="calcular()">✦ Calcular Custo Mensal</button>
+
+    <!-- resultado -->
+    <div class="result" id="result">
+
+      <div class="res-block orange-block">
+        <div class="res-row">
+          <span class="res-label">Funcionários</span>
+          <span class="res-value" id="r-pessoas">—</span>
+        </div>
+        <div class="res-row">
+          <span class="res-label">Dias Úteis</span>
+          <span class="res-value" id="r-dias">—</span>
+        </div>
+      </div>
+
+      <div class="res-block gold-block">
+        <div class="res-row">
+          <span class="res-label">Faixa Aplicada</span>
+          <span class="res-value" id="r-faixa">—</span>
+        </div>
+        <div class="res-row">
+          <span class="res-label">Valor por Pessoa / Dia</span>
+          <span class="res-value" id="r-valor-dia">—</span>
+        </div>
+        <div class="res-divider"></div>
+        <div class="res-row">
+          <span class="res-label">Custo por Dia</span>
+          <span class="res-value" id="r-custo-dia">—</span>
+        </div>
+        <p class="res-formula" id="r-formula-dia"></p>
+      </div>
+
+      <div class="res-block green-block">
+        <div class="res-row">
+          <span class="res-total-label">Custo Mensal Total</span>
+          <span class="res-total-value" id="r-total">—</span>
+        </div>
+        <p class="res-formula" id="r-formula-total"></p>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- tabela de faixas -->
+  <div class="table-section">
+    <p class="table-title">Tabela de Preços por Faixa</p>
+    <table>
+      <thead>
+        <tr>
+          <th>Quantidade de Pessoas</th>
+          <th>Valor por Pessoa / Dia</th>
+        </tr>
+      </thead>
+      <tbody id="tableBody">
+        <tr data-tier="1">
+          <td>1 a 49 funcionários</td>
+          <td><span class="price-badge">R$ 4,50</span></td>
+        </tr>
+        <tr data-tier="2">
+          <td>50 a 99 funcionários</td>
+          <td><span class="price-badge">R$ 4,10</span></td>
+        </tr>
+        <tr data-tier="3">
+          <td>100 a 149 funcionários</td>
+          <td><span class="price-badge">R$ 3,80</span></td>
+        </tr>
+        <tr data-tier="4">
+          <td>150 ou mais funcionários</td>
+          <td><span class="price-badge">R$ 3,60</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

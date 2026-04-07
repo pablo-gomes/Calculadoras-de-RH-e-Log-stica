@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Calculadora de Horas Extras</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrapper">
+
+  <div class="header">
+    <span class="badge">RH · Folha de Pagamento</span>
+    <h1>Calculadora de<br><span>Horas Extras</span></h1>
+    <p class="subtitle">Saiba exatamente quanto você irá receber pelas horas extras trabalhadas</p>
+  </div>
+
+  <div class="card">
+
+    <!-- SALÁRIO -->
+    <div class="section-label">
+      <span class="section-dot"></span>Salário Base
+    </div>
+
+    <div class="field">
+      <label>Salário Mensal Bruto</label>
+      <div class="input-wrap">
+        <span class="prefix">R$</span>
+        <input type="text" id="salary" placeholder="0,00" autocomplete="off" inputmode="decimal"/>
+      </div>
+    </div>
+
+    <div class="info-chip">
+      <span class="icon">ℹ</span>
+      <span>Valor da hora = Salário ÷ <strong>200h</strong> (carga horária mensal padrão CLT)</span>
+    </div>
+
+    <!-- DIAS ÚTEIS -->
+    <div class="section-label spacer">
+      <span class="section-dot" style="background:var(--blue)"></span>
+      Dias Úteis
+      <span class="tag-pill tag-blue">100%</span>
+    </div>
+
+    <div class="field input-blue">
+      <label>Horas Extras em Dias Normais</label>
+      <div class="input-wrap">
+        <input type="number" id="horasUteis" placeholder="0" min="0" step="0.5"/>
+        <span class="suffix" style="color:var(--blue)">h</span>
+      </div>
+    </div>
+
+    <!-- FINS DE SEMANA -->
+    <div class="section-label spacer">
+      <span class="section-dot" style="background:var(--purple)"></span>
+      Finais de Semana
+      <span class="tag-pill tag-purple">+50%</span>
+    </div>
+
+    <div class="field input-purple">
+      <label>Horas Extras em Fins de Semana</label>
+      <div class="input-wrap">
+        <input type="number" id="horasFds" placeholder="0" min="0" step="0.5"/>
+        <span class="suffix" style="color:var(--purple)">h</span>
+      </div>
+    </div>
+
+    <span class="error-msg" id="error">Informe o salário e ao menos uma quantidade de horas maior que zero.</span>
+
+    <button class="btn" onclick="calcular()">✦ Calcular Horas Extras</button>
+
+    <!-- RESULTADO -->
+    <div class="result" id="result">
+
+      <!-- hora -->
+      <div class="res-block blue-block">
+        <div class="res-row">
+          <span class="res-label">Valor da Hora Trabalhada</span>
+          <span class="res-value" id="r-hora">—</span>
+        </div>
+        <p class="res-formula" id="r-hora-formula"></p>
+
+        <div class="res-divider"></div>
+
+        <div class="res-row">
+          <span class="res-label">Horas em Dias Úteis</span>
+          <span class="res-value" id="r-uteis-h">—</span>
+        </div>
+        <div class="res-row">
+          <span class="res-label">Subtotal Dias Úteis</span>
+          <span class="res-value" id="r-uteis-val">—</span>
+        </div>
+        <p class="res-formula" id="r-uteis-formula"></p>
+      </div>
+
+      <!-- fins de semana -->
+      <div class="res-block purple-block">
+        <div class="res-row">
+          <span class="res-label">Horas em Fins de Semana</span>
+          <span class="res-value" id="r-fds-h">—</span>
+        </div>
+        <div class="res-row">
+          <span class="res-label">Subtotal Fins de Semana (+50%)</span>
+          <span class="res-value" id="r-fds-val">—</span>
+        </div>
+        <p class="res-formula" id="r-fds-formula"></p>
+      </div>
+
+      <!-- total -->
+      <div class="res-block green-block">
+        <div class="res-row">
+          <span class="res-total-label">Total a Receber</span>
+          <span class="res-total-value" id="r-total">—</span>
+        </div>
+        <p class="res-formula" id="r-total-formula"></p>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
